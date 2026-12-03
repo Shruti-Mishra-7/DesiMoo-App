@@ -1,120 +1,57 @@
-# 🐄 DesiMoo – AI-Powered Indian Cattle Breed Recognition System
+# DesiMoo
 
-## Overview
+DesiMoo is a Flutter prototype exploring how on-device image classification can help users learn about Indian cattle breeds. It combines a mobile interface with a TensorFlow Lite model and breed reference information. The project is a learning and demonstration app, not a validated agricultural or veterinary tool.
 
-DesiMoo is a Flutter-based mobile application that leverages Artificial Intelligence and Computer Vision to identify Indian cattle breeds from images. Users can capture or upload cattle images and receive breed predictions through a trained machine learning model integrated using TensorFlow Lite.
+## What the app includes
 
-The project aims to assist farmers, livestock owners, researchers, and dairy stakeholders by making cattle breed identification faster, more accurate, and easily accessible.
+- Capture a cattle photo with the camera or choose one from the gallery, then crop it before classification.
+- Run the bundled TensorFlow Lite model on the image and display a breed result with available reference details.
+- Browse a breed library and view cattle saved during the app session.
+- Select English, Hindi, or Marathi for the interface and voice guidance.
+- Explore account and marketplace screens backed by MongoDB-related code.
 
----
+Some account, saved-record, and marketplace behavior depends on a working database configuration. Availability and completeness may vary; treat this as a prototype.
 
-## Problem Statement
+## Built with
 
-India has numerous indigenous cattle breeds, each with unique characteristics related to milk production, climate adaptability, and disease resistance. Identifying these breeds often requires expert knowledge and can be challenging in rural areas.
+- **Flutter and Dart** for the app (`pubspec.yaml` supports Dart `>=3.2.0 <4.0.0`).
+- **TensorFlow Lite** (`tflite_flutter`) for local model inference.
+- **image_picker** and **image_cropper** for selecting and cropping photos.
+- **flutter_tts** for spoken guidance and breed information.
+- **MongoDB Dart driver** for database-backed functionality.
 
-DesiMoo addresses this problem by automating breed recognition using AI-powered image classification, making livestock management more efficient and technology-driven.
+## Run locally
 
----
+Install the Flutter SDK and the platform toolchain for the device you plan to use. Then:
 
-## Features
+```bash
+git clone https://github.com/Shruti-Mishra-7/DesiMoo-App.git
+cd DesiMoo-App
+flutter pub get
+flutter run
+```
 
-* 📷 Capture or upload cattle images
-* 🤖 AI-powered cattle breed classification
-* ⚡ Fast prediction results
-* 📱 Cross-platform mobile application
-* 🎯 User-friendly Flutter interface
-* 🐄 Support for multiple Indian cattle breeds
-* 🔍 Computer Vision-based image analysis
-* 📦 On-device AI inference using TensorFlow Lite
+The app initializes its MongoDB connection during startup. Review the database configuration in `lib/mongo_database.dart` before running it; use your own appropriately secured backend configuration. Do not publish database credentials in a mobile application or commit secrets to the repository. Any credentials previously exposed in source control should be rotated.
 
----
+## Model and data
 
-## Tech Stack
+The app loads its model from `assets/model/best_float16.tflite` and reads class names from `assets/model/labels.txt`. Breed reference images are in `assets/breeds/`.
 
-### Mobile Development
+This repository does not document the training dataset, its size, model evaluation results, or a reproducible training pipeline. Verify that the model output classes and label file match before relying on predictions; results should be treated as experimental and may be incorrect.
 
-* Flutter
-* Dart
+## Project contributions
 
-### Artificial Intelligence & Computer Vision
+My contributions included ideation, Flutter frontend development, collecting and annotating data, model training, and integrating the model into the app.
 
-* TensorFlow Lite (TFLite)
-* Deep Learning
-* Image Classification
+## Development checks
 
-### Dataset & Annotation
+```bash
+flutter analyze
+flutter test
+```
 
-* Kaggle
-* Roboflow
-* Custom Data Labeling
+The current widget test is still Flutter's starter counter test; it does not yet verify DesiMoo behavior.
 
-### Tools & Technologies
+## Repository
 
-* Android Studio
-* VS Code
-* Git
-* GitHub
-
----
-
-## System Workflow
-
-1. User captures or uploads a cattle image.
-2. The image is preprocessed inside the application.
-3. The TensorFlow Lite model analyzes the image.
-4. Breed prediction is generated.
-5. Results are displayed to the user through the mobile interface.
-
----
-
-## Dataset
-
-* Source: Kaggle & Roboflow
-* Approximate Dataset Size: 2,000–5,000 labeled cattle images
-* Data Preparation:
-
-  * Data Cleaning
-  * Annotation
-  * Image Augmentation
-  * Dataset Balancing
-
----
-
-## My Contributions
-
-* Conceived and developed the project idea
-* Designed and implemented the Flutter frontend
-* Collected and labeled training data
-* Developed application logic and workflow
-* Integrated AI model predictions within the application
-* Tested and documented the project
-
----
-
-## Future Enhancements
-
-* Real-time camera-based breed recognition
-* Disease detection using computer vision
-* Livestock health monitoring features
-* Breed-specific analytics dashboard
-* Offline prediction optimization
-* Multilingual support for farmers
-
----
-
-## Impact
-
-DesiMoo demonstrates how Artificial Intelligence and Computer Vision can be applied to solve real-world agricultural challenges. The project promotes digital transformation in livestock management while making advanced AI technologies accessible to rural communities.
-
----
-
-## Author
-
-**Shruti Mishra**
-
-AIML Undergraduate
-A. P. Shah Institute of Technology
-
-GitHub: https://github.com/Shruti-Mishra-7
-
-LinkedIn: https://www.linkedin.com/in/shruti-mishra-9824b9306
+[github.com/Shruti-Mishra-7/DesiMoo-App](https://github.com/Shruti-Mishra-7/DesiMoo-App)
